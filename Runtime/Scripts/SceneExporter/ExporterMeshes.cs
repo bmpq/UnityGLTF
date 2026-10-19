@@ -275,34 +275,27 @@ namespace UnityGLTF
 				}
 				
 				if (meshObj.HasVertexAttribute(VertexAttribute.TexCoord1))
-				{
-					// trips up with vec4, producing an invalid gltf.
-					// skipping fixes that, dont care about missing data
-				}
+                {
+                    var uvDim1 = meshObj.GetVertexAttributeDimension(VertexAttribute.TexCoord1);
+                    if (uvDim1 != 2)
+                        Debug.LogWarning(null, "UV1 must be Vector2 in glTF, but it has " + uvDim1 + " channels. Only xy will be exported. Mesh: " + meshObj.name);
+                    var uv2 = meshObj.uv2;
+                    if (uv2.Length != 0)
+                        aTexcoord1 = ExportAccessor(SchemaExtensions.FlipTexCoordArrayVAndCopy(uv2));
+                }
 
-				// From UV2, we're exporting as custom attribute
-				if (meshObj.HasVertexAttribute(VertexAttribute.TexCoord2))
-				{
-					var uvDim2 = meshObj.GetVertexAttributeDimension(VertexAttribute.TexCoord2);
-					if (uvDim2 == 2)
-					{
-						var uvs = new List<Vector2>(meshObj.vertexCount);
-						meshObj.GetUVs(2, uvs);
-						aTexcoord2 = ExportAccessor(uvs.ToArray());
-					}
-					else if (uvDim2 == 3)
-					{
-						var uvs = new List<Vector3>(meshObj.vertexCount);
-						meshObj.GetUVs(2, uvs);
-						aTexcoord2 = ExportAccessor(uvs.ToArray());
-					}
-					else if (uvDim2 == 4)
-					{
-						var uvs = new List<Vector4>(meshObj.vertexCount);
-						meshObj.GetUVs(2, uvs);
-						aTexcoord2 = ExportAccessor(uvs.ToArray());
-					}
-				}
+                // From UV2, we're exporting as custom attribute
+                if (meshObj.HasVertexAttribute(VertexAttribute.TexCoord2))
+                {
+                    var uvDim2 = meshObj.GetVertexAttributeDimension(VertexAttribute.TexCoord2);
+                    if (uvDim2 != 2)
+                        Debug.LogWarning(null, "UV2 must be Vector2 in glTF, but it has " + uvDim2 + " channels. Only xy will be exported. Mesh: " + meshObj.name);
+
+                    var uvs = new List<Vector2>(meshObj.vertexCount);
+                    meshObj.GetUVs(2, uvs);
+                    if (uvs.Count > 0)
+                        aTexcoord2 = ExportAccessor(SchemaExtensions.FlipTexCoordArrayVAndCopy(uvs.ToArray()));
+                }
 
 				if (settings.ExportVertexColors && meshObj.colors.Length != 0)
 					aColor0 = ExportAccessor(QualitySettings.activeColorSpace == ColorSpace.Linear ? meshObj.colors : meshObj.colors.ToLinear(), true);

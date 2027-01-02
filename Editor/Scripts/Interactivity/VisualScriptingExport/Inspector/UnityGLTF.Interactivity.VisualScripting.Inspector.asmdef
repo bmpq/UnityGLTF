@@ -6,7 +6,11 @@
         "GUID:1a0324566af4ed544918d6837a1f4e11",
         "GUID:d4cf44f888f7eac4e8981a7d5efb492d",
         "GUID:9e01efaa56ea4c94db37ab745cb8dae8",
-        "GUID:78eed79366eb2824c853b25847bba69b"
+        "GUID:78eed79366eb2824c853b25847bba69b",
+        "GLTFSerialization",
+        "UnityGLTF.Helpers",
+        "UnityGLTF.Interactivity.Runtime",
+        "UnityGLTFScripts"
     ],
     "includePlatforms": [
         "Editor"

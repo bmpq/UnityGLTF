@@ -54,7 +54,7 @@ namespace UnityGLTF
                 if (!skin.bones[i])
                     continue;
 
-                var nodeId = skin.bones[i].GetInstanceID();
+                var nodeId = GetObjectId(skin.bones[i]);
                 if (!_exportedTransforms.ContainsKey(nodeId))
                     continue;
 
@@ -129,7 +129,7 @@ namespace UnityGLTF
 				}
 			}
 
-			_root.Nodes[_exportedTransforms[transform.GetInstanceID()]].Skin = new SkinId() { Id = _root.Skins.Count, Root = _root };
+			_root.Nodes[_exportedTransforms[GetObjectId(transform)]].Skin = new SkinId() { Id = _root.Skins.Count, Root = _root };
 			_root.Skins.Add(gltfSkin);
 
 			exportSkinFromNodeMarker.End();
